@@ -296,8 +296,9 @@ const translations = {
     },
     cv: {
       title: "Curriculum Vitae",
-      subtitle: "Format professionnel prêt à l'impression ou sauvegarde PDF",
-      print: "Imprimer / PDF",
+      subtitle: "Aperçu interactif prêt pour le téléchargement PDF ou l'impression",
+      download: "Télécharger PDF",
+      print: "Imprimer",
       summary: "Synthèse Professionnelle",
       experience: "Parcours Professionnel",
       skills: "Compétences & Outils",
@@ -662,8 +663,9 @@ const translations = {
     },
     cv: {
       title: "Résumé",
-      subtitle: "Professional layout ready for printing or saving as PDF",
-      print: "Print / PDF",
+      subtitle: "Interactive layout ready for PDF download or printing",
+      download: "Download PDF",
+      print: "Print",
       summary: "Professional Summary",
       experience: "Professional Experience",
       skills: "Skills & Tools",
@@ -3058,24 +3060,34 @@ function App() {
     type: "submit",
     className: "px-5 py-2 rounded-xl font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/25"
   }, t.admin.save))))), cvModalOpen && /*#__PURE__*/React.createElement("div", {
-    className: "fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-md animate-fade-in no-print"
+    className: "fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-md animate-fade-in cv-print-root"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "w-full max-w-4xl bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[92vh] flex flex-col"
+    className: "w-full max-w-4xl bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[92vh] flex flex-col cv-print-dialog"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center justify-between pb-5 border-b border-slate-200 dark:border-slate-800 mb-6 shrink-0"
+    className: "flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-200 dark:border-slate-800 mb-6 shrink-0 no-print"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-3"
+    className: "flex items-center gap-3 min-w-0"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow-md shadow-blue-500/25"
-  }, "CV"), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h3", {
-    className: "text-xl font-extrabold text-slate-900 dark:text-white"
+    className: "w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow-md shadow-blue-500/25 shrink-0"
+  }, "CV"), /*#__PURE__*/React.createElement("div", {
+    className: "min-w-0"
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white truncate"
   }, t.cv.title, " — ", data.profile.name), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-slate-500 dark:text-slate-400"
   }, t.cv.subtitle))), /*#__PURE__*/React.createElement("div", {
-    className: "flex items-center gap-2"
-  }, /*#__PURE__*/React.createElement("button", {
+    className: "flex flex-wrap items-center gap-2 shrink-0"
+  }, /*#__PURE__*/React.createElement("a", {
+    href: `/api/resume.pdf?lang=${lang}`,
+    download: isEn ? "Walid_Djellali_Resume_EN.pdf" : "Walid_Djellali_CV_FR.pdf",
+    className: "px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/20 flex items-center gap-1.5 transition-all whitespace-nowrap"
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: "download",
+    className: "w-4 h-4"
+  }), /*#__PURE__*/React.createElement("span", null, t.cv.download)), /*#__PURE__*/React.createElement("button", {
+    type: "button",
     onClick: () => window.print(),
-    className: "px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/20 flex items-center gap-1.5 transition-all"
+    className: "px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/20 flex items-center gap-1.5 transition-all whitespace-nowrap"
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "printer",
     className: "w-4 h-4"
@@ -3092,7 +3104,7 @@ function App() {
   }))))), /*#__PURE__*/React.createElement("div", {
     className: "flex-1 overflow-y-auto pr-2 space-y-6 text-slate-800 dark:text-slate-200 text-sm cv-print-container"
   }, /*#__PURE__*/React.createElement("div", {
-    className: "p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4"
+    className: "p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 cv-print-card cv-print-item"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-4"
   }, /*#__PURE__*/React.createElement("div", {
@@ -3104,7 +3116,7 @@ function App() {
   })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h2", {
     className: "text-2xl font-black text-slate-900 dark:text-white"
   }, data.profile.name), /*#__PURE__*/React.createElement("p", {
-    className: "text-sm font-bold text-blue-600 dark:text-blue-400 mt-1"
+    className: "text-sm font-bold text-blue-600 dark:text-blue-400 mt-1 cv-print-accent"
   }, tr(data.profile, "title")), /*#__PURE__*/React.createElement("p", {
     className: "text-xs text-slate-500 dark:text-slate-400 mt-1"
   }, profileLocation, " • ", data.profile.phone, " • ", data.profile.email))), /*#__PURE__*/React.createElement("div", {
@@ -3113,7 +3125,7 @@ function App() {
     href: data.profile.linkedin,
     target: "_blank",
     rel: "noopener noreferrer",
-    className: "text-[#0A66C2] dark:text-blue-400 hover:underline flex items-center gap-1 font-semibold"
+    className: "text-[#0A66C2] dark:text-blue-400 hover:underline flex items-center gap-1 font-semibold cv-print-accent"
   }, /*#__PURE__*/React.createElement(LinkedInIcon, {
     className: "w-3.5 h-3.5"
   }), /*#__PURE__*/React.createElement("span", null, "linkedin.com/in/waliddjellali")), /*#__PURE__*/React.createElement("a", {
@@ -3123,23 +3135,25 @@ function App() {
     className: "text-slate-700 dark:text-slate-300 hover:underline flex items-center gap-1 font-semibold"
   }, /*#__PURE__*/React.createElement(GitHubIcon, {
     className: "w-3.5 h-3.5"
-  }), /*#__PURE__*/React.createElement("span", null, "github.com/Waliddjla")))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
-    className: "text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2"
+  }), /*#__PURE__*/React.createElement("span", null, "github.com/Waliddjla")))), /*#__PURE__*/React.createElement("div", {
+    className: "cv-print-item"
+  }, /*#__PURE__*/React.createElement("h4", {
+    className: "text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2 cv-print-accent"
   }, t.cv.summary), /*#__PURE__*/React.createElement("p", {
     className: "text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300"
   }, tr(data.profile, "bio"))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
-    className: "text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-3"
+    className: "text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-3 cv-print-accent"
   }, t.cv.experience), /*#__PURE__*/React.createElement("div", {
     className: "space-y-4"
   }, data.experiences.map((exp, idx) => /*#__PURE__*/React.createElement("div", {
     key: idx,
-    className: "border-l-2 border-blue-500 pl-4 py-0.5"
+    className: "border-l-2 border-blue-500 pl-4 py-0.5 cv-print-item"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex flex-col sm:flex-row sm:items-center justify-between text-xs sm:text-sm"
   }, /*#__PURE__*/React.createElement("span", {
     className: "font-bold text-slate-900 dark:text-white"
   }, tr(exp, "role"), " — ", /*#__PURE__*/React.createElement("span", {
-    className: "text-blue-600 dark:text-blue-400"
+    className: "text-blue-600 dark:text-blue-400 cv-print-accent"
   }, exp.company)), /*#__PURE__*/React.createElement("span", {
     className: "text-xs font-semibold text-slate-500"
   }, experiencePeriod(exp))), /*#__PURE__*/React.createElement("p", {
@@ -3148,28 +3162,41 @@ function App() {
     className: "list-disc pl-4 space-y-1 text-xs text-slate-600 dark:text-slate-300"
   }, trList(exp, "bullets").map((b, bIdx) => /*#__PURE__*/React.createElement("li", {
     key: bIdx
-  }, b))))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
-    className: "text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2"
+  }, b))))))), /*#__PURE__*/React.createElement("div", {
+    className: "cv-print-item"
+  }, /*#__PURE__*/React.createElement("h4", {
+    className: "text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2.5 cv-print-accent"
   }, t.cv.skills), /*#__PURE__*/React.createElement("div", {
-    className: "flex flex-wrap gap-1.5 text-xs"
-  }, data.skills.map((s, idx) => /*#__PURE__*/React.createElement("span", {
-    key: idx,
-    className: "px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium"
-  }, skillName(s))))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
-    className: "text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2"
+    className: "grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+  }, t.skill_groups.map(group => {
+    const groupSkills = (data.skills || []).filter(s => s.category === group.category);
+    if (groupSkills.length === 0) return null;
+    return /*#__PURE__*/React.createElement("div", {
+      key: group.category,
+      className: "p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 cv-print-card"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "text-[11px] font-bold text-slate-900 dark:text-white mb-1.5"
+    }, group.label), /*#__PURE__*/React.createElement("div", {
+      className: "flex flex-wrap gap-1 text-[11px]"
+    }, groupSkills.map((s, idx) => /*#__PURE__*/React.createElement("span", {
+      key: idx,
+      className: "px-2 py-0.5 rounded-md bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-medium cv-print-tag"
+    }, skillName(s)))));
+  }))), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("h4", {
+    className: "text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2 cv-print-accent"
   }, t.cv.education), /*#__PURE__*/React.createElement("div", {
     className: "grid grid-cols-1 sm:grid-cols-3 gap-3"
   }, data.education.map((edu, idx) => /*#__PURE__*/React.createElement("div", {
     key: idx,
-    className: "p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 text-xs"
+    className: "p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 text-xs cv-print-card cv-print-item"
   }, /*#__PURE__*/React.createElement("span", {
-    className: "font-bold text-blue-600 dark:text-blue-400 block"
+    className: "font-bold text-blue-600 dark:text-blue-400 block cv-print-accent"
   }, edu.period), /*#__PURE__*/React.createElement("strong", {
     className: "text-slate-900 dark:text-white block mt-0.5"
   }, tr(edu, "degree")), /*#__PURE__*/React.createElement("span", {
     className: "text-slate-500 block"
   }, edu.institution)))))), /*#__PURE__*/React.createElement("div", {
-    className: "pt-4 border-t border-slate-200 dark:border-slate-800 mt-4 flex items-center justify-between text-xs text-slate-500 shrink-0"
+    className: "pt-4 border-t border-slate-200 dark:border-slate-800 mt-4 flex items-center justify-between text-xs text-slate-500 shrink-0 no-print"
   }, /*#__PURE__*/React.createElement("div", {
     className: "flex items-center gap-3"
   }, /*#__PURE__*/React.createElement("a", {
@@ -3215,7 +3242,7 @@ function App() {
     name: "log-out",
     className: "w-3.5 h-3.5"
   }))), toastLabel && /*#__PURE__*/React.createElement("div", {
-    className: "fixed bottom-20 right-6 z-50 flex items-center gap-3 px-5 py-4 rounded-2xl bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 animate-fade-in pointer-events-none"
+    className: "fixed bottom-20 right-6 z-50 flex items-center gap-3 px-5 py-4 rounded-2xl bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 animate-fade-in pointer-events-none no-print"
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "check-circle",
     className: "w-5 h-5 shrink-0"

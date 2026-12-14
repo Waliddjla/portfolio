@@ -267,15 +267,57 @@ body {
 
 /* Styles pour l'impression propre du CV (Print / PDF) */
 @media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
   body {
     background: white !important;
-    color: black !important;
+    color: #0f172a !important;
+    overflow: visible !important;
+    height: auto !important;
   }
-  header, footer, nav, #hero, #experience, #skills, #projects, #education, #contact, #sap-workflow, #github-explorer, .no-print {
+  header,
+  footer,
+  nav,
+  #hero,
+  #experience,
+  #sap-workflow,
+  #skills,
+  #projects,
+  #github-explorer,
+  #education,
+  #contact,
+  .no-print {
     display: none !important;
   }
   .print-only {
     display: block !important;
+  }
+  .cv-print-root {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: white !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    animation: none !important;
+  }
+  .cv-print-dialog {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: white !important;
+    overflow: visible !important;
   }
   .cv-print-container {
     display: block !important;
@@ -286,7 +328,34 @@ body {
     margin: 0 !important;
     border: none !important;
     box-shadow: none !important;
+    overflow: visible !important;
     background: white !important;
     color: #1e293b !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .cv-print-container .cv-print-card {
+    background: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+  }
+  .cv-print-container .cv-print-tag {
+    background: #f1f5f9 !important;
+    color: #1e293b !important;
+  }
+  .cv-print-container h2,
+  .cv-print-container h4,
+  .cv-print-container strong {
+    color: #0f172a !important;
+  }
+  .cv-print-container .cv-print-accent {
+    color: #2563eb !important;
+  }
+  .cv-print-container p,
+  .cv-print-container li {
+    color: #334155 !important;
+  }
+  .cv-print-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

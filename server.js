@@ -21,6 +21,7 @@ const {
   deleteProject,
   getAdminStats
 } = require('./database.js');
+const { generateResumePdf } = require('./resume-pdf.js');
 
 const PORT = process.env.PORT || 3000;
 
@@ -166,6 +167,31 @@ const server = http.createServer(async (req, res) => {
       console.error('Erreur API portfolio:', err);
       res.writeHead(500, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ error: 'Erreur lors de la récupération des données' }));
+    }
+    return;
+  }
+
+  // 1b. Télécharger / afficher le CV au format PDF (FR / EN)
+  if (req.method === 'GET' && pathname === '/api/resume.pdf') {
+    try {
+      const langParam = (parsedUrl.searchParams.get('lang') || 'fr').toLowerCase();
+      const lang = langParam === 'en' ? 'en' : 'fr';
+      const inline = parsedUrl.searchParams.get('inline') === '1';
+      const data = getPortfolioData();
+      const pdfBuffer = generateResumePdf(data, lang);
+      const filename = lang === 'en' ? 'Walid_Djellali_Resume_EN.pdf' : 'Walid_Djellali_CV_FR.pdf';
+
+      res.writeHead(200, {
+        'Content-Type': 'application/pdf',
+        'Content-Length': pdfBuffer.length,
+        'Content-Disposition': `${inline ? 'inline' : 'attachment'}; filename="${filename}"`,
+        'Cache-Control': 'no-cache'
+      });
+      res.end(pdfBuffer);
+    } catch (err) {
+      console.error('Erreur génération PDF CV:', err);
+      res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Erreur lors de la génération du CV PDF' }));
     }
     return;
   }

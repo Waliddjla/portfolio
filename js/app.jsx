@@ -259,8 +259,9 @@ const translations = {
     },
     cv: {
       title: "Curriculum Vitae",
-      subtitle: "Format professionnel prêt à l'impression ou sauvegarde PDF",
-      print: "Imprimer / PDF",
+      subtitle: "Aperçu interactif prêt pour le téléchargement PDF ou l'impression",
+      download: "Télécharger PDF",
+      print: "Imprimer",
       summary: "Synthèse Professionnelle",
       experience: "Parcours Professionnel",
       skills: "Compétences & Outils",
@@ -636,8 +637,9 @@ const translations = {
     },
     cv: {
       title: "Résumé",
-      subtitle: "Professional layout ready for printing or saving as PDF",
-      print: "Print / PDF",
+      subtitle: "Interactive layout ready for PDF download or printing",
+      download: "Download PDF",
+      print: "Print",
       summary: "Professional Summary",
       experience: "Professional Experience",
       skills: "Skills & Tools",
@@ -3395,16 +3397,16 @@ function App() {
       {/* MODAL 4 : CURRICULUM VITAE PROFESSIONNEL (PDF / PRINT)   */}
       {/* ======================================================== */}
       {cvModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-md animate-fade-in no-print">
-          <div className="w-full max-w-4xl bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[92vh] flex flex-col">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-md animate-fade-in cv-print-root">
+          <div className="w-full max-w-4xl bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[92vh] flex flex-col cv-print-dialog">
 
-            <div className="flex items-center justify-between pb-5 border-b border-slate-200 dark:border-slate-800 mb-6 shrink-0">
-              <div className="flex items-center gap-3">
-                <span className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow-md shadow-blue-500/25">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-200 dark:border-slate-800 mb-6 shrink-0 no-print">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm shadow-md shadow-blue-500/25 shrink-0">
                   CV
                 </span>
-                <div>
-                  <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                <div className="min-w-0">
+                  <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white truncate">
                     {t.cv.title} — {data.profile.name}
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -3413,10 +3415,18 @@ function App() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <a
+                  href={`/api/resume.pdf?lang=${lang}`}
+                  download={isEn ? "Walid_Djellali_Resume_EN.pdf" : "Walid_Djellali_CV_FR.pdf"}
+                  className="px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/20 flex items-center gap-1.5 transition-all whitespace-nowrap">
+                  <Icon name="download" className="w-4 h-4" />
+                  <span>{t.cv.download}</span>
+                </a>
                 <button
+                  type="button"
                   onClick={() => window.print()}
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/20 flex items-center gap-1.5 transition-all">
+                  className="px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-md shadow-blue-500/20 flex items-center gap-1.5 transition-all whitespace-nowrap">
                   <Icon name="printer" className="w-4 h-4" />
                   <span>{t.cv.print}</span>
                 </button>
@@ -3433,7 +3443,7 @@ function App() {
 
             <div className="flex-1 overflow-y-auto pr-2 space-y-6 text-slate-800 dark:text-slate-200 text-sm cv-print-container">
 
-              <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 cv-print-card cv-print-item">
                 <div className="flex items-center gap-4">
                   <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-blue-500/40 shadow-md shrink-0 bg-slate-200 dark:bg-slate-700">
                     <img
@@ -3446,7 +3456,7 @@ function App() {
                     <h2 className="text-2xl font-black text-slate-900 dark:text-white">
                       {data.profile.name}
                     </h2>
-                    <p className="text-sm font-bold text-blue-600 dark:text-blue-400 mt-1">
+                    <p className="text-sm font-bold text-blue-600 dark:text-blue-400 mt-1 cv-print-accent">
                       {tr(data.profile, "title")}
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -3455,7 +3465,7 @@ function App() {
                   </div>
                 </div>
                 <div className="flex flex-col gap-1.5 text-xs">
-                  <a href={data.profile.linkedin} target="_blank" rel="noopener noreferrer" className="text-[#0A66C2] dark:text-blue-400 hover:underline flex items-center gap-1 font-semibold">
+                  <a href={data.profile.linkedin} target="_blank" rel="noopener noreferrer" className="text-[#0A66C2] dark:text-blue-400 hover:underline flex items-center gap-1 font-semibold cv-print-accent">
                     <LinkedInIcon className="w-3.5 h-3.5" />
                     <span>linkedin.com/in/waliddjellali</span>
                   </a>
@@ -3466,8 +3476,8 @@ function App() {
                 </div>
               </div>
 
-              <div>
-                <h4 className="text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">
+              <div className="cv-print-item">
+                <h4 className="text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2 cv-print-accent">
                   {t.cv.summary}
                 </h4>
                 <p className="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
@@ -3476,14 +3486,14 @@ function App() {
               </div>
 
               <div>
-                <h4 className="text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-3">
+                <h4 className="text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-3 cv-print-accent">
                   {t.cv.experience}
                 </h4>
                 <div className="space-y-4">
                   {data.experiences.map((exp, idx) => (
-                    <div key={idx} className="border-l-2 border-blue-500 pl-4 py-0.5">
+                    <div key={idx} className="border-l-2 border-blue-500 pl-4 py-0.5 cv-print-item">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs sm:text-sm">
-                        <span className="font-bold text-slate-900 dark:text-white">{tr(exp, "role")} — <span className="text-blue-600 dark:text-blue-400">{exp.company}</span></span>
+                        <span className="font-bold text-slate-900 dark:text-white">{tr(exp, "role")} — <span className="text-blue-600 dark:text-blue-400 cv-print-accent">{exp.company}</span></span>
                         <span className="text-xs font-semibold text-slate-500">{experiencePeriod(exp)}</span>
                       </div>
                       <p className="text-xs text-slate-600 dark:text-slate-400 italic mt-0.5 mb-1.5">{tr(exp, "description")}</p>
@@ -3495,27 +3505,38 @@ function App() {
                 </div>
               </div>
 
-              <div>
-                <h4 className="text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">
+              <div className="cv-print-item">
+                <h4 className="text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2.5 cv-print-accent">
                   {t.cv.skills}
                 </h4>
-                <div className="flex flex-wrap gap-1.5 text-xs">
-                  {data.skills.map((s, idx) => (
-                    <span key={idx} className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-medium">
-                      {skillName(s)}
-                    </span>
-                  ))}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {t.skill_groups.map(group => {
+                    const groupSkills = (data.skills || []).filter(s => s.category === group.category);
+                    if (groupSkills.length === 0) return null;
+                    return (
+                      <div key={group.category} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 cv-print-card">
+                        <div className="text-[11px] font-bold text-slate-900 dark:text-white mb-1.5">{group.label}</div>
+                        <div className="flex flex-wrap gap-1 text-[11px]">
+                          {groupSkills.map((s, idx) => (
+                            <span key={idx} className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-medium cv-print-tag">
+                              {skillName(s)}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
               <div>
-                <h4 className="text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">
+                <h4 className="text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2 cv-print-accent">
                   {t.cv.education}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   {data.education.map((edu, idx) => (
-                    <div key={idx} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 text-xs">
-                      <span className="font-bold text-blue-600 dark:text-blue-400 block">{edu.period}</span>
+                    <div key={idx} className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 text-xs cv-print-card cv-print-item">
+                      <span className="font-bold text-blue-600 dark:text-blue-400 block cv-print-accent">{edu.period}</span>
                       <strong className="text-slate-900 dark:text-white block mt-0.5">{tr(edu, "degree")}</strong>
                       <span className="text-slate-500 block">{edu.institution}</span>
                     </div>
@@ -3525,7 +3546,7 @@ function App() {
 
             </div>
 
-            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 mt-4 flex items-center justify-between text-xs text-slate-500 shrink-0">
+            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 mt-4 flex items-center justify-between text-xs text-slate-500 shrink-0 no-print">
               <div className="flex items-center gap-3">
                 <a href={data.profile.linkedin} target="_blank" rel="noopener noreferrer" className="text-[#0A66C2] hover:underline flex items-center gap-1 font-semibold">
                   <LinkedInIcon className="w-3.5 h-3.5" />
@@ -3580,7 +3601,7 @@ function App() {
 
       {/* TOAST NOTIFICATION */}
       {toastLabel && (
-        <div className="fixed bottom-20 right-6 z-50 flex items-center gap-3 px-5 py-4 rounded-2xl bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 animate-fade-in pointer-events-none">
+        <div className="fixed bottom-20 right-6 z-50 flex items-center gap-3 px-5 py-4 rounded-2xl bg-emerald-600 text-white shadow-xl shadow-emerald-600/30 animate-fade-in pointer-events-none no-print">
           <Icon name="check-circle" className="w-5 h-5 shrink-0" />
           <span role="status" className="text-sm font-semibold">
             {typeof toastLabel === "function" ? toastLabel(...toastMessage.args) : toastLabel}
